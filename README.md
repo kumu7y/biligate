@@ -58,7 +58,7 @@ adb install build/BiliGate.apk
 QQ 小程序"打开App"会按配置包名查安装,查不到就弹"即将下载"。引擎是动态插件,
 无法静态定位,因此注入 `com.tencent.mobileqq` 进程掐两个与实现无关的汇聚点:
 
-1. `ApplicationPackageManager.getApplicationInfo/getPackageInfo`:查 `tv.danmaku.bili` 时改查国际版 → 判定"已安装",不弹下载框
+1. `ApplicationPackageManager.getApplicationInfo/getPackageInfo/getLaunchIntentForPackage`:查 `tv.danmaku.bili` 时改查国际版 → 判定"已安装"并正确构造兜底拉起 Intent,不弹下载框
 2. `Intent.setPackage/setComponent`:绑国内版包名的拉起 Intent 改绑国际版(两家同源,Activity 类名一致)
 
 日志:`logcat | grep BiliRedirect`(qq: pm query redirected / intent package redirected)

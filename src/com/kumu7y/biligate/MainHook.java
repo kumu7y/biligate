@@ -92,7 +92,7 @@ public class MainHook extends XposedModule {
         ClassLoader cl = param.getDefaultClassLoader();
         try {
             Class<?> apm = cl.loadClass("android.app.ApplicationPackageManager");
-            for (String m : new String[]{"getApplicationInfo", "getPackageInfo"}) {
+            for (String m : new String[]{"getApplicationInfo", "getPackageInfo", "getLaunchIntentForPackage"}) {
                 for (Method method : apm.getMethods()) {
                     if (!m.equals(method.getName())) continue;
                     Class<?>[] ps = method.getParameterTypes();
