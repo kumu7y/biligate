@@ -53,15 +53,16 @@ adb install build/BiliGate.apk
 - `api.aar` / `interface.aar` — libxposed 102.0.0 编译期 API
 - `build/BilibiliRedirect.apk` — 已构建产物
 
-## QQ 小程序链路(v2.0.0)
+## QQ 小程序链路(v2.1.0,零 QQ 注入)
 
-QQ 小程序"打开App"会按配置包名查安装,查不到就弹"即将下载"。引擎是动态插件,
-无法静态定位,因此注入 `com.tencent.mobileqq` 进程掐两个与实现无关的汇聚点:
+QQ 小程序"打开App"按包名查安装并拉起,查不到就弹"即将下载"。从 v2.1.0 起不再注入 `com.tencent.mobileqq`,
+改为注入系统框架(`system` / `system_server`),严格限定仅对调用方 `com.tencent.mobileqq` 生效:
 
-1. `ApplicationPackageManager.getApplicationInfo/getPackageInfo/getLaunchIntentForPackage`:查 `tv.danmaku.bili` 时改查国际版 → 判定"已安装"并正确构造兜底拉起 Intent,不弹下载框
-2. `Intent.setPackage/setComponent`:绑国内版包名的拉起 Intent 改绑国际版(两家同源,Activity 类名一致)
+1. `IPackageManagerBase.getPackageInfo/getApplicationInfo`:QQ 查 `tv.danmaku.bili` 时改查国际版 → 判定"已安装",不弹下载框
+2. `IPackageManagerBase.resolveIntent/queryIntentActivities`:QQ 解析或获取启动 Intent 时将 `tv.danmaku.bili` 改绑国际版
+3. `ActivityTaskManagerService.startActivityAsUser`:QQ 拉起 `tv.danmaku.bili` 时改绑国际版(两家同源,Activity 类名一致)
 
-日志:`logcat | grep BiliRedirect`(qq: pm query redirected / intent package redirected)
+日志:`logcat | grep BiliRedirect`(sys: pm query redirected / pm intent redirected / startActivity redirected)
 
 ## 卸载
 

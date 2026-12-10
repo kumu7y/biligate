@@ -1,7 +1,7 @@
 id=biligate
 name=Bilibili重定向
-version=2.0.2
-versionCode=4
+version=2.1.0
+versionCode=5
 author=kumu7y
 description=B站链接一律改道国际版:ColorOS 剪贴板卡片 + QQ 小程序「打开App」
 minApiVersion=101
